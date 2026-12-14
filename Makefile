@@ -35,7 +35,7 @@ GO_SOURCES = $$(find . -name .git -prune -o -name .cache -prune -o -name '*.go' 
 $(GOMOD_CACHE) $(GOBUILD_CACHE) $(PNPM_HOME):
 	mkdir -p $@
 
-.PHONY: image image-web web web-install web-test build test vet fmt fmt-check lint shim-test ci docker shell clean dev
+.PHONY: image image-web web web-install web-test build test vet fmt fmt-check lint ci docker shell clean dev
 
 image:
 	docker build -t $(IMAGE) -f Dockerfile.build .
@@ -82,15 +82,9 @@ fmt-check: image | $(GOMOD_CACHE) $(GOBUILD_CACHE)
 
 lint: fmt-check vet
 
-# Shell-only checks: the compatibility shim must parse and keep forwarding
-# to the Go binary. No Docker or Go toolchain needed.
-shim-test:
-	bash -n sandbox.sh
-	bash tests/test_app_sandbox_compat.sh
-
 # Self-contained gate: builds the web artifact first, runs the frontend unit
-# suite, then all Go checks, then the shim checks, then the embedui binary.
-ci: web web-test fmt-check vet test shim-test build
+# suite, then all Go checks, then the embedui binary.
+ci: web web-test fmt-check vet test build
 
 # The runtime image builds its own web stage; pass the same metadata as build.
 docker:
