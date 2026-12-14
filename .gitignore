@@ -1,0 +1,13 @@
+.cache/
+*.swp
+*.tmp
+/tests/tmp/
+.superpowers/
+
+*.AppImage
+
+.worktrees/
+target/
+bin/
+web/dist/
+web/node_modules/

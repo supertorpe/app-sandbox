@@ -1,0 +1,6 @@
+FROM node:22-bookworm
+# Node's built-in fetch (corepack/pnpm) ignores proxy env vars unless this is
+# set; it is a no-op when no proxy is configured.
+ENV NODE_USE_ENV_PROXY=1
+RUN npm install -g pnpm@10.34.9
+WORKDIR /src

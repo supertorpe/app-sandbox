@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<JWM>
+  <RootMenu onroot="12">
+    <Program label="Terminal">xterm -bg black -fg white -fa 'DejaVu Sans Mono' -fs 13</Program>
+    <Exit label="Exit" confirm="false"/>
+  </RootMenu>
+  <Group>
+    <Option>maximized</Option>
+    <Option>border</Option>
+  </Group>
+  <WindowStyle>
+    <Font>Sans-10</Font>
+  </WindowStyle>
+  <Tray x="0" y="-1" height="28">
+    <TrayButton label="Menu">root:1</TrayButton>
+    <TaskList/>
+    <Dock/>
+    <Clock format="%H:%M"/>
+  </Tray>
+</JWM>

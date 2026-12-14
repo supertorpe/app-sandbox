@@ -1,0 +1,17 @@
+# Build context hygiene: the Dockerfile only needs Go sources, web/ and
+# assets/. Everything else is cache, toolchains or untracked scratch.
+.git
+.cache
+.superpowers
+.worktrees
+target
+bin
+apps
+ref
+paad
+handoff.md
+valid_app
+tests
+docs
+web/node_modules
+web/dist

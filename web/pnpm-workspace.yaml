@@ -1,0 +1,3 @@
+# Supply-chain guard (same as the cogni-route reference): refuse packages
+# published less than 24h ago. The lockfile pins what resolution selected.
+minimumReleaseAge: 1440

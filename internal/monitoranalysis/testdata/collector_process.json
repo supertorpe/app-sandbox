@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "exit",
+  "monitor": true,
+  "monitorFs": false,
+  "startedAt": "2026-12-11T00:00:00Z",
+  "finishedAt": "2026-12-11T00:00:05Z",
+  "exitCode": 0,
+  "network": {
+    "status": "active",
+    "disabled": false,
+    "connections": [],
+    "uniqueIps": [],
+    "uniquePorts": [],
+    "totalEvents": 0,
+    "domains": [],
+    "dnsDeferred": true
+  },
+  "filesystem": {
+    "status": "disabled",
+    "enabled": false,
+    "available": false,
+    "traceFile": null,
+    "reads": {"count": 0, "paths": []},
+    "writes": {"count": 0, "paths": []},
+    "execs": {"count": 0, "paths": []},
+    "denied": {"count": 0, "paths": []}
+  },
+  "processes": [
+    {
+      "pid": 42,
+      "ppid": 1,
+      "startId": "100",
+      "processKey": "42:100",
+      "exe": "/usr/bin/curl",
+      "cmdline": "curl https://x.test/?token=[REDACTED] --password=[REDACTED]",
+      "cmdlineRedacted": true,
+      "uid": 1000,
+      "gid": 1000,
+      "cwd": "/workspace",
+      "state": "S",
+      "firstSeen": "2026-12-11T00:00:01Z",
+      "lastSeen": "2026-12-11T00:00:04Z"
+    }
+  ],
+  "processesTruncated": false,
+  "processEventsTruncated": false,
+  "processEventsTotal": 1,
+  "timeline": [],
+  "resources": {"available": false, "samples": [], "notes": []},
+  "warnings": []
+}

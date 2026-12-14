@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@plugin "frutjam";
+
+@custom-variant dark (&:where([data-theme="darkberry"] *, [data-theme="dark"] *, [data-theme="darkberry"], [data-theme="dark"]));
+
+/* NerdWallet-inspired (DESIGN.md) overrides */
+:root {
+  --nw-primary: #008254;
+  --nw-primary-deep: #006642;
+  --nw-forest: #00482f;
+  --nw-on-primary: #ffffff;
+  --nw-canvas: #ffffff;
+  --nw-canvas-soft: #f7f7f7;
+  --nw-mint-50: #effcf8;
+  --nw-mint-100: #e3faf2;
+  --nw-mint-200: #b7ecda;
+  --nw-hairline: #ebebec;
+  --nw-hairline-strong: #d8d9da;
+  --nw-ink: #000000;
+  --nw-body: #3d4045;
+  --nw-muted: #64666a;
+  --nw-faint: #b1b3b5;
+  --nw-link: #005fb9;
+}
+
+:is([data-theme='darkberry'], [data-theme='dark']) :is(.btn, .select, .checkbox, .toggle):focus-visible {
+  outline-color: oklch(98% 0.01 270);
+}
+
+.btn:not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-info):not(.btn-success):not(.btn-warning):not(.btn-error):not(.btn-ghost):not(.btn-link):hover {
+  background-color: #3d4045;
+  color: #ffffff;
+  border-color: #3d4045;
+}
+:is([data-theme='darkberry'], [data-theme='dark']) .btn:not(.btn-primary):not(.btn-secondary):not(.btn-accent):not(.btn-info):not(.btn-success):not(.btn-warning):not(.btn-error):not(.btn-ghost):not(.btn-link):hover {
+  background-color: #e3faf2;
+  color: #000000;
+  border-color: #e3faf2;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: #008254;
+  border-color: #008254;
+  border-radius: 2px;
+}
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+.btn-secondary {
+  color: #008254;
+  background-color: #f7f7f7;
+  border-color: #d8d9da;
+  border-radius: 2px;
+}
+.btn-secondary:hover {
+  background-color: #effcf8;
+}
+.btn-error {
+  color: #ffffff;
+}
+.btn-error:hover {
+  filter: brightness(1.08);
+}
+.btn-warning {
+  color: #1f2937;
+}
+
+@theme {
+  --font-sans: "Montserrat", "Gotham", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  background: #ffffff;
+  color: #000000;
+}
+
+:is([data-theme='darkberry'], [data-theme='dark']) body {
+  background: #0b1220;
+  color: #f5f5f5;
+}
+
+::selection {
+  background: rgba(0, 130, 84, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.btn-framed {
+  border: 1px solid #d8d9da;
+  background: transparent;
+  color: #008254;
+  border-radius: 8px;
+}
+:is([data-theme='darkberry'], [data-theme='dark']) .btn-framed {
+  border-color: oklch(38% 0 0);
+  color: #b7ecda;
+}
+.btn-framed:hover:not(:disabled) {
+  background: #effcf8;
+  color: #006642;
+  border-color: #d8d9da;
+}
+:is([data-theme='darkberry'], [data-theme='dark']) .btn-framed:hover:not(:disabled) {
+  background: oklch(24% 0 0);
+  color: #e3faf2;
+  border-color: oklch(52% 0 0);
+}
+
+.btn-danger-hover:hover:not(:disabled) {
+  background: #fff !important;
+  color: #de2828 !important;
+  border-color: #de2828 !important;
+}
+:is([data-theme='darkberry'], [data-theme='dark']) .btn-danger-hover:hover:not(:disabled) {
+  background: oklch(20% 0 0) !important;
+  color: #de2828 !important;
+  border-color: #de2828 !important;
+}
+
+.btn-primary-hover-outline:hover:not(:disabled) {
+  background: transparent !important;
+  color: #008254 !important;
+  border-color: #008254 !important;
+  filter: none !important;
+}
+:is([data-theme='darkberry'], [data-theme='dark']) .btn-primary-hover-outline:hover:not(:disabled) {
+  color: #b7ecda !important;
+  border-color: #b7ecda !important;
+}
+
+.btn-error-hover-outline:hover:not(:disabled) {
+  background: transparent !important;
+  color: #de2828 !important;
+  border-color: #de2828 !important;
+  filter: none !important;
+}
+:is([data-theme='darkberry'], [data-theme='dark']) .btn-error-hover-outline:hover:not(:disabled) {
+  color: #de2828 !important;
+  border-color: #de2828 !important;
+}
