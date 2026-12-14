@@ -188,7 +188,7 @@ Unchanged from the original:
 - **Plain Docker shares the host kernel.** A kernel exploit can enable
   container escape. For higher-risk untrusted apps, prefer a stronger outer
   runtime such as gVisor (`--runtime runsc`) or Kata (`--runtime kata`). See
-  `docs/docker-sandbox.md` and the independent-daemon setup guides below.
+  [Why Docker isn't an AI-safe sandbox anymore...](https://www.nijho.lt/post/kernels-containers-vms/) and the independent-daemon setup guides below.
 - **Network is enabled by default.** Use `--no-network` to reduce
   exfiltration risk.
 - **App parent directory is readable.** Mounts the app's resolved parent
@@ -233,8 +233,7 @@ For both, prefer a dedicated Docker daemon so your default Docker install is
 untouched; the image must exist on the selected daemon (use the dashboard
 *Build image* option or build with that daemon selected). Setup guides:
 `docs/install-kata-independent-docker.md`,
-`docs/install-gvisor-independent-docker.md` (see also
-`docs/evaluate-kata-containers.md`, `docs/evaluate-gvisor.md`).
+`docs/install-gvisor-independent-docker.md`.
 
 Dashboard and API behavior:
 
